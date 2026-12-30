@@ -1,13 +1,13 @@
 \usepackage[indonesian]{babel}
 \usepackage{fontspec}
-\IfFontExistsTF{Times New Roman}{}{\PackageError{skripsi}{Times New Roman tidak tersedia}{Pasang font Times New Roman yang berlisensi melalui Font Book lalu ulangi build.}}
+\IfFontExistsTF{Times New Roman}{}{\PackageError{skripsi}{Times New Roman tidak tersedia}{Pasang font Times New Roman yang berlisensi (macOS: Font Book; Windows: Settings > Fonts) lalu ulangi build.}}
 \usepackage{setspace,ragged2e,graphicx,float,indentfirst}
 \usepackage{tocloft,titlesec,caption,subcaption}
 \usepackage{tabularx,multirow,longtable,booktabs,array,calc}
 \usepackage{geometry,amsmath,amssymb,pdflscape,enumitem,etoolbox}
 \usepackage[section]{placeins}
 \usepackage{xcolor,tikz}
-\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.multipart,calc}
 \usepackage[round,authoryear]{natbib}
 \usepackage{xurl,hyperref}
 \hypersetup{hidelinks,breaklinks=true,hypertexnames=false,pdftitle={\judulid},pdfauthor={\penulis}}
@@ -20,3 +20,15 @@
 % Wrapper yang menjaga gambar di dalam indentasi subbab.
 \newenvironment{thesisfigure}{\begin{figure}[H]\noindent\hspace*{\ThesisLevelIndent}\begin{minipage}{\dimexpr\columnwidth-\ThesisLevelIndent\relax}\centering}{\end{minipage}\end{figure}}
 \newcommand{\belumdiisi}[1]{\textbf{[PERLU DIISI: #1]}}
+% Daftar Simbol: tabel tiga kolom tanpa nomor dan tidak masuk Daftar Tabel.
+\newcommand{\ThesisSymbol}[1]{\begin{tikzpicture}[baseline=(current bounding box.center),line width=0.7pt]#1\path ([yshift=-5pt]current bounding box.south) ([yshift=1pt]current bounding box.north);\end{tikzpicture}}
+\newenvironment{ThesisSymbolTable}[1]{%
+  \begingroup\captionsetup[table]{labelformat=empty,labelsep=none,list=no}\ThesisTableSetup\setlength{\extrarowheight}{4pt}%
+  \begin{longtable}{|>{\RaggedRight\arraybackslash}m{0.27\TableTextWidth-2\tabcolsep-2\arrayrulewidth}|>{\centering\arraybackslash}m{0.25\TableTextWidth-2\tabcolsep-\arrayrulewidth}|>{\RaggedRight\arraybackslash}m{0.48\TableTextWidth-2\tabcolsep-\arrayrulewidth}|}
+  \caption{#1}\\\hline
+  \centering\textbf{Nama Simbol} & \textbf{Simbol} & \centering\arraybackslash\textbf{Keterangan}\\\hline\endfirsthead
+  \hline\centering\textbf{Nama Simbol} & \textbf{Simbol} & \centering\arraybackslash\textbf{Keterangan}\\\hline\endhead
+}{\end{longtable}\endgroup}
+% Daftar arti variabel setelah rumus: \ThesisFormulaLegend{$a$ & arti\\ $b$ & arti}
+\newcommand{\ThesisFormulaLegend}[1]{\par\noindent Keterangan:\par\nopagebreak
+  \noindent\begin{tabular}{@{}l@{\ \ =\ \ }p{\dimexpr\linewidth-3.2cm\relax}@{}}#1\end{tabular}\par}

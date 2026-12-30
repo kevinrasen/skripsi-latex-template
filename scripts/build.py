@@ -24,7 +24,9 @@ def find_tool(name):
         candidate = Path(directory) / name
         if candidate.is_file():
             return str(candidate)
-    return None
+    # Portable Windows setup: tools/tectonic.exe, no PATH change needed.
+    local = ROOT / 'tools' / (name + ('.exe' if os.name == 'nt' else ''))
+    return str(local) if local.is_file() else None
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -40,7 +42,7 @@ def main():
         print('Font Times New Roman diperiksa saat build. Tidak ada font pengganti otomatis.')
         return 0 if compiler else 1
     if not compiler:
-        parser.error('Tectonic belum ditemukan. macOS: brew install tectonic. Baca docs/MACOS.md.')
+        parser.error('Tectonic belum ditemukan. macOS: brew install tectonic. Windows: baca docs/WINDOWS.md.')
     (ROOT / 'build').mkdir(exist_ok=True)
     command = [compiler, '--synctex', '--keep-logs', '--keep-intermediates', '--outdir', 'build', 'laporan.tex']
     result = subprocess.run(command, cwd=ROOT)

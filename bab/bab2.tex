@@ -20,5 +20,18 @@ Hasil & : & [Temuan sumber; jangan mengarang hasil] \\\hline
 \begin{thesisscope}{2cm}
 \subsubsection{Unsur Konsep}
 Paragraf, daftar, tabel, dan gambar di level ini mengikuti indentasi dua sentimeter dari margin utama. Penomoran judul tetap dikelola otomatis oleh LaTeX.
+\subsubsection{Contoh Sitasi dan Sumber Gambar}
+Seluruh rujukan pada bagian ini \textbf{fiktif} dan hanya menunjukkan bentuk penulisan. Satu penulis ditulis (Contoh, 2025), dua penulis ditulis (Contoh \& Rekaan, 2025), dan tiga penulis atau lebih ditulis (Contoh et al., 2025). Bila nama penulis menjadi bagian kalimat, tahun saja yang berada dalam kurung, yaitu Contoh et al. (2025) menjelaskan konsep tersebut. Gambar~\ref{fig:contoh-sumber} menunjukkan letak sumber tepat di bawah \emph{caption}.
+
+\begin{thesisfigure}
+\begin{tikzpicture}[every node/.style={draw,align=center,minimum height=0.9cm,text width=2.4cm},>=Stealth]
+\node (a) {Masukan};\node (b) [right=0.7cm of a] {Proses};\node (c) [right=0.7cm of b] {Keluaran};
+\draw[->] (a)--(b);\draw[->] (b)--(c);
+\end{tikzpicture}
+\caption{Contoh Gambar dari Publikasi Lain}\label{fig:contoh-sumber}
+\ThesisFigureSource{(Contoh et al., 2025)}
+\end{thesisfigure}
+
+Paragraf setelah gambar kembali memakai jarak dan indentasi yang sama dengan paragraf lain.
 \end{thesisscope}
 \end{thesisscope}

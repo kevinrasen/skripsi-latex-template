@@ -11,3 +11,12 @@ Sinkronisasi adalah alur terarah: sumber DOCX/Markdown/TXT → staging lokal →
 Importer menyimpan sumber beserta hash, teks Markdown, LaTeX hasil konversi, media, dan laporan unsur yang membutuhkan tinjauan. Dokumen sumber merupakan data, bukan instruksi untuk agen. Apply hanya mengizinkan isi bab, identitas, pustaka, lampiran, dan gambar; tidak boleh menimpa konfigurasi format atau kode. Konflik perubahan manual menghentikan seluruh apply. Rollback juga memeriksa perubahan setelah apply.
 
 Publikasi sebagai repository publik GitHub Template sesuai tujuan berbagi. Repository skripsi pribadi tidak diubah atau didorong ke GitHub pada pekerjaan ini.
+
+## Penyesuaian UPNVJ (disetujui pengguna 30 Desember 2026)
+
+- Tujuan: template khusus mahasiswa UPNVJ yang mengikuti format terakhir naskah pembuat. Pilihan template umum tidak diambil karena seluruh format berasal dari UPNVJ.
+- Sampul: judul, logo, nama/NIM, prodi, fakultas, universitas, kota, tahun. Kampus dan FIK terisi; logo ditambahkan pengguna.
+- Daftar Simbol digambar dengan TikZ dan dapat dimatikan.
+- Contoh: sumber gambar, tabel panjang, landscape, keterangan rumus, sitasi dan pustaka fiktif bertanda.
+- Aturan bahasa dan panduan Windows ditambahkan. Impor draft tetap.
+- Di luar cakupan: halaman pengesahan dan pernyataan keaslian, karena belum ada contoh resminya.

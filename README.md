@@ -1,8 +1,12 @@
-# Template skripsi LaTeX — impor draft & live preview
+# Template skripsi LaTeX UPNVJ — impor draft & live preview
 
-Template berbahasa Indonesia untuk mahasiswa yang sudah memiliki draft dan ingin melanjutkan penulisannya di LaTeX melalui VS Code dan Codex. Disiapkan untuk macOS; script Python juga dapat dijalankan di Windows/Linux.
+Template berbahasa Indonesia untuk mahasiswa UPN “Veteran” Jakarta yang sudah memiliki draft dan ingin melanjutkan penulisannya di LaTeX melalui VS Code dan Codex. Tersedia panduan untuk macOS dan Windows.
 
 **Ini template komunitas, bukan template resmi universitas.** Profil format mengikuti naskah kerja yang dikembangkan dengan acuan UPNVJ. Periksa kesesuaiannya dengan pedoman program studi dan arahan pembimbing Anda.
+
+## Mulai di Windows
+
+Ikuti **[Panduan Windows](docs/WINDOWS.md)**, lalu isi `src/identitas.tex`.
 
 ## Mulai di Mac
 
@@ -48,7 +52,9 @@ Langkah manual: **[Sinkronisasi & rollback](docs/SINKRONISASI.md)**. Prompt untu
 
 | Berkas/folder | Kegunaan |
 | --- | --- |
-| `src/identitas.tex` | Judul, nama, NIM, kampus, prodi, tahun |
+| `src/identitas.tex` | Judul, nama, NIM, prodi, tahun; kampus dan FIK sudah terisi |
+| `gambar/logo-upnvj.png` | Logo sampul; tambahkan sendiri dari sumber resmi |
+| `src/simbol.tex` | Daftar Simbol; dapat dimatikan di `laporan.tex` |
 | `bab/bab1.tex` … `bab/bab5.tex` | Isi penelitian |
 | `src/abstrak.tex`, `src/lampiran.tex` | Abstrak dan lampiran |
 | `src/pustaka.tex` | Daftar pustaka manual; opsi BibTeX dijelaskan dalam panduan |
@@ -65,9 +71,10 @@ Langkah manual: **[Sinkronisasi & rollback](docs/SINKRONISASI.md)**. Prompt untu
 - Bab Arab; daftar awal Romawi kecil; nomor halaman di tengah bawah.
 - Gambar dan tabel bernomor per bab; caption menulis istilah Inggris dengan `\emph{...}`.
 - Tabel tidak melampaui lebar isi; pemenggalan kata otomatis dinonaktifkan.
-- Contoh tabel penelitian terdahulu, tabel tanpa garis, diagram, rumus, dan lampiran.
+- Daftar Simbol UML (use case, activity, sequence, class).
+- Contoh tabel penelitian terdahulu, tabel tanpa garis, tabel panjang, gambar bersumber, halaman landscape, rumus dengan keterangan, sitasi, pustaka, dan lampiran. Contoh sitasi dan pustaka bersifat fiktif; hapus sebelum naskah digunakan.
 
-Lihat **[aturan dan contoh formatting](docs/FORMATTING.md)** dan **[contoh PDF](examples/template.pdf)**. Logo, halaman pengesahan, pernyataan keaslian, dan format institusi khusus harus disesuaikan sendiri dengan pedoman resmi.
+Lihat **[aturan dan contoh formatting](docs/FORMATTING.md)** dan **[contoh PDF](examples/template.pdf)**. Logo tidak disertakan. Halaman pengesahan, pernyataan keaslian, dan format institusi khusus harus disesuaikan sendiri dengan pedoman resmi.
 
 ## Batas sinkronisasi
 

@@ -18,8 +18,49 @@
 \begin{ThesisFormulaBlock}
 Rumus berikut hanya menunjukkan format; variabel dan rumus penelitian harus bersumber dari metode yang dipilih.
 \ThesisFormula{\boxed{P=\frac{a}{b}\times100\%}}
-\noindent Keterangan: $a$ adalah bagian yang diukur; $b$ adalah keseluruhan dengan $b\ne0$.
+\ThesisFormulaLegend{$P$ & persentase\\ $a$ & bagian yang diukur\\ $b$ & keseluruhan, dengan $b\ne0$}
 \end{ThesisFormulaBlock}
+\subsection{Contoh Tabel Panjang}
+Judul kolom Tabel~\ref{tab:panjang} berulang otomatis ketika tabel berpindah halaman.
+\begingroup\ThesisTableSetup
+\begin{longtable}{|>{\centering\arraybackslash}m{0.10\TableTextWidth-2\tabcolsep-2\arrayrulewidth}|>{\RaggedRight\arraybackslash}m{0.30\TableTextWidth-2\tabcolsep-\arrayrulewidth}|>{\RaggedRight\arraybackslash}m{0.36\TableTextWidth-2\tabcolsep-\arrayrulewidth}|>{\centering\arraybackslash}m{0.24\TableTextWidth-2\tabcolsep-\arrayrulewidth}|}
+\caption{Contoh Tabel Panjang}\label{tab:panjang}\\\hline
+\textbf{No.} & \centering\textbf{Skenario} & \centering\textbf{Hasil yang Diharapkan} & \textbf{Hasil}\\\hline\endfirsthead
+\hline
+\textbf{No.} & \centering\textbf{Skenario} & \centering\textbf{Hasil yang Diharapkan} & \textbf{Hasil}\\\hline\endhead
+1 & Skenario pengujian ke-1 & Uraian hasil yang diharapkan pada skenario ke-1 & [Hasil aktual] \\\hline
+2 & Skenario pengujian ke-2 & Uraian hasil yang diharapkan pada skenario ke-2 & [Hasil aktual] \\\hline
+3 & Skenario pengujian ke-3 & Uraian hasil yang diharapkan pada skenario ke-3 & [Hasil aktual] \\\hline
+4 & Skenario pengujian ke-4 & Uraian hasil yang diharapkan pada skenario ke-4 & [Hasil aktual] \\\hline
+5 & Skenario pengujian ke-5 & Uraian hasil yang diharapkan pada skenario ke-5 & [Hasil aktual] \\\hline
+6 & Skenario pengujian ke-6 & Uraian hasil yang diharapkan pada skenario ke-6 & [Hasil aktual] \\\hline
+7 & Skenario pengujian ke-7 & Uraian hasil yang diharapkan pada skenario ke-7 & [Hasil aktual] \\\hline
+8 & Skenario pengujian ke-8 & Uraian hasil yang diharapkan pada skenario ke-8 & [Hasil aktual] \\\hline
+9 & Skenario pengujian ke-9 & Uraian hasil yang diharapkan pada skenario ke-9 & [Hasil aktual] \\\hline
+10 & Skenario pengujian ke-10 & Uraian hasil yang diharapkan pada skenario ke-10 & [Hasil aktual] \\\hline
+11 & Skenario pengujian ke-11 & Uraian hasil yang diharapkan pada skenario ke-11 & [Hasil aktual] \\\hline
+12 & Skenario pengujian ke-12 & Uraian hasil yang diharapkan pada skenario ke-12 & [Hasil aktual] \\\hline
+13 & Skenario pengujian ke-13 & Uraian hasil yang diharapkan pada skenario ke-13 & [Hasil aktual] \\\hline
+14 & Skenario pengujian ke-14 & Uraian hasil yang diharapkan pada skenario ke-14 & [Hasil aktual] \\\hline
+15 & Skenario pengujian ke-15 & Uraian hasil yang diharapkan pada skenario ke-15 & [Hasil aktual] \\\hline
+16 & Skenario pengujian ke-16 & Uraian hasil yang diharapkan pada skenario ke-16 & [Hasil aktual] \\\hline
+\end{longtable}\endgroup
 \end{thesisscope}
+\begin{landscape}
+\begin{thesisscope}{1cm}
+\subsection{Contoh Halaman \emph{Landscape}}
+Gunakan halaman \emph{landscape} untuk diagram lebar yang labelnya tidak terbaca pada halaman tegak, seperti Gambar~\ref{fig:lanskap}.
+\begin{thesisfigure}
+\begin{tikzpicture}[kelas/.style={draw,rectangle split,rectangle split parts=3,text width=4.2cm,rectangle split part align={center,left,left}}]
+\node[kelas] (a) {\textbf{KelasSatu}\nodepart{two}- id: int\\- nama: string\nodepart{three}+ simpan(): void};
+\node[kelas] (b) [right=2.6cm of a] {\textbf{KelasDua}\nodepart{two}- id: int\\- tanggal: date\nodepart{three}+ hitung(): float};
+\node[kelas] (c) [right=2.6cm of b] {\textbf{KelasTiga}\nodepart{two}- id: int\\- nilai: int\nodepart{three}+ tampilkan(): void};
+\draw (a)--node[above,pos=0.12]{1}node[above,pos=0.82]{0..*}(b);
+\draw (b)--node[above,pos=0.12]{1}node[above,pos=0.82]{0..*}(c);
+\end{tikzpicture}
+\caption{Contoh \emph{Class Diagram} pada Halaman \emph{Landscape}}\label{fig:lanskap}
+\end{thesisfigure}
+\end{thesisscope}
+\end{landscape}
 \section{Pembahasan}
 \belumdiisi{Hubungkan temuan dengan rumusan masalah, teori, dan penelitian terdahulu.}

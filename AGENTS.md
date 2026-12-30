@@ -28,6 +28,9 @@ Baca README.md, docs/FORMATTING.md, dan docs/SINKRONISASI.md. Periksa keadaan Gi
 - Section 0 cm, subsection 1 cm, subsubsection 2 cm memakai thesisscope, termasuk tabel/gambar/paragraf di dalamnya.
 - Nomor heading/gambar/tabel otomatis. Caption gambar di bawah, tabel di atas. Semua elemen di dalam margin.
 - Italic hanya istilah Inggris; kata Indonesia tetap tegak. Jangan memiringkan seluruh judul campuran.
+- Jangan memakai kata "misalnya" dalam naskah; tulis pernyataan pasti dengan "yaitu" atau "termasuk". Jangan mengubah hal yang belum terbukti menjadi pasti; tandai `[PERLU KONFIRMASI: ...]`.
+- Sumber gambar ditulis dengan \ThesisFigureSource tepat setelah \label. Singkatan pada caption tetap tegak.
+- Hapus contoh sitasi dan entri [CONTOH FIKTIF] saat isi asli dimasukkan; jangan pernah menjadikannya sumber.
 - Tidak ada pemenggalan kata otomatis dengan strip. Gunakan lebar kolom yang sesuai dan jangan memperkecil font isi tabel tanpa alasan/permintaan.
 - Prosedur dan uraian singkat dijaga pada halaman yang sama. Jangan mengatasi layout dengan banyak baris kosong atau nomor manual.
 - Untuk diagram, periksa keterbacaan label, arah relasi, dan sambungan garis. Jumlah diagram tidak menentukan jumlah kelas/entitas.

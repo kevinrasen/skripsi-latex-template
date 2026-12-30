@@ -31,7 +31,7 @@ Simpan sumber `.tex` untuk memperbarui PDF. Preview LaTeX adalah hasil kompilasi
 
 ## Windows/Linux
 
-Python build dan sync tidak memakai path perangkat pembuat. Instal Python, Pandoc, Tectonic dan Times New Roman yang berlisensi. Pada Windows, jika perintah interpreter adalah `python`, ganti `python3` menjadi `python` pada konfigurasi VS Code; jalankan `python scripts/build.py`. Pengujian macOS di CI tidak membuktikan seluruh variasi mesin pengguna sudah tercakup.
+Pengguna Windows mengikuti [WINDOWS.md](WINDOWS.md). Pada Linux, instal Python, Pandoc, Tectonic, dan Times New Roman yang berlisensi, lalu jalankan `python3 scripts/build.py`. Pengujian macOS di CI tidak membuktikan seluruh variasi mesin pengguna sudah tercakup.
 
 ## Sumber panduan
 

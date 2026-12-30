@@ -4,6 +4,9 @@
 \input{format/packages}
 \input{format/indentasi-sub-bab}
 \input{format/upnvj}
+% Ganti menjadi \daftarsimbolfalse bila naskah tidak memakai Daftar Simbol.
+\newif\ifdaftarsimbol
+\daftarsimboltrue
 \begin{document}
 \input{src/sampul}
 \pagenumbering{roman}
@@ -13,6 +16,10 @@
 \clearpage\phantomsection\addcontentsline{toc}{chapter}{DAFTAR ISI}\tableofcontents
 \clearpage\phantomsection\addcontentsline{toc}{chapter}{DAFTAR GAMBAR}\listoffigures
 \clearpage\phantomsection\addcontentsline{toc}{chapter}{DAFTAR TABEL}\listoftables
+\ifdaftarsimbol
+\clearpage\chapter*{DAFTAR SIMBOL}\addcontentsline{toc}{chapter}{DAFTAR SIMBOL}
+\input{src/simbol}
+\fi
 \clearpage\phantomsection\addcontentsline{toc}{chapter}{DAFTAR LAMPIRAN}\listoflampiran
 \end{spacing}
 \clearpage\ThesisMainMattertrue\pagenumbering{arabic}

@@ -49,7 +49,7 @@ def safe_path(root, relative):
 def allowed(relative):
     text = Path(relative).as_posix()
     return bool(re.fullmatch(r'bab/bab[1-5]\.tex', text) or
-                text in {'src/identitas.tex', 'src/abstrak.tex', 'src/pustaka.tex', 'src/lampiran.tex', 'referensi/pustaka.bib'} or
+                text in {'src/identitas.tex', 'src/abstrak.tex', 'src/pustaka.tex', 'src/lampiran.tex', 'src/simbol.tex', 'referensi/pustaka.bib'} or
                 (text.startswith('gambar/') and Path(text).suffix.lower() in {'.png', '.jpg', '.jpeg', '.pdf'}))
 
 def file_hash(path):

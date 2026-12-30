@@ -104,7 +104,7 @@
 
 % Lebar tabel dihitung dari linewidth; padding/border masuk rumus kolom.
 \usepackage{needspace}
-\newcommand{\ThesisTableSetup}{%
+\newcommand{\ThesisTableSetup}{\par % paragraf sebelum tabel selesai dengan spasi asalnya
   \hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
   \setlength{\TableTextWidth}{\linewidth}%
   \setlength{\tabcolsep}{5pt}%
@@ -155,8 +155,9 @@
 % pdflscape memutar halaman; margin dan footer dijaga dalam orientasi baca.
 \BeforeBeginEnvironment{landscape}{%
   \newgeometry{left=3cm,right=3cm,top=3cm,bottom=4cm,headheight=12pt,headsep=\dimexpr1.75cm-12pt\relax,footskip=1.75cm}%
+  \normalsize % geometry mereset jarak baris; pulihkan spasi yang aktif
   \ThesisLandscapetrue}
-\AfterEndEnvironment{landscape}{\ThesisLandscapefalse\restoregeometry}
+\AfterEndEnvironment{landscape}{\ThesisLandscapefalse\restoregeometry\normalsize}
 \AddToHook{shipout/foreground}{%
   \ifThesisLandscape
     \begin{tikzpicture}[remember picture,overlay]

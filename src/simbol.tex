@@ -1,0 +1,39 @@
+% !TeX root = ../laporan.tex
+% Hapus tabel atau baris simbol yang tidak dipakai dalam naskah.
+% Untuk mematikan seluruh Daftar Simbol, ubah \daftarsimboltrue di laporan.tex.
+
+\begin{ThesisSymbolTable}{Simbol \emph{Use Case Diagram}}
+\emph{Actor} & \ThesisSymbol{\draw (0,0.55) circle (0.15) (0,0.4)--(0,0) (-0.25,0.28)--(0.25,0.28) (-0.2,-0.3)--(0,0)--(0.2,-0.3);} & Pihak di luar sistem yang berinteraksi dengan sistem. \\\hline
+\emph{Use Case} & \ThesisSymbol{\draw (0,0) ellipse (0.75 and 0.3);} & Fungsi yang dapat dijalankan aktor melalui sistem. \\\hline
+\emph{Association} & \ThesisSymbol{\draw (0,0)--(1.6,0);} & Hubungan komunikasi antara aktor dan \emph{use case}. \\\hline
+\emph{Include} & \ThesisSymbol{\draw[dashed,-{Straight Barb}] (0,0)--node[above,font=\scriptsize]{<<include>>}(1.7,0);} & \emph{Use case} yang selalu menjalankan fungsi \emph{use case} lain. \\\hline
+\emph{Extend} & \ThesisSymbol{\draw[dashed,-{Straight Barb}] (0,0)--node[above,font=\scriptsize]{<<extend>>}(1.7,0);} & Fungsi tambahan yang memperluas \emph{use case} pada kondisi tertentu. \\\hline
+\emph{Generalization} & \ThesisSymbol{\draw[-{Triangle[open,length=7pt,width=7pt]}] (0,0)--(1.6,0);} & Pewarisan dari elemen khusus ke elemen yang lebih umum. \\\hline
+\end{ThesisSymbolTable}
+
+\begin{ThesisSymbolTable}{Simbol \emph{Activity Diagram}}
+\emph{Initial Node} & \ThesisSymbol{\fill (0,0) circle (0.16);} & Titik awal rangkaian aktivitas. \\\hline
+\emph{Action} & \ThesisSymbol{\draw[rounded corners=5pt] (0,0) rectangle (1.5,0.55);} & Tindakan yang dilakukan aktor atau sistem. \\\hline
+\emph{Control Flow} & \ThesisSymbol{\draw[-{Straight Barb}] (0,0)--(1.6,0);} & Urutan perpindahan dari satu aktivitas ke aktivitas berikutnya. \\\hline
+\emph{Decision} & \ThesisSymbol{\draw (0,0.3)--(0.45,0)--(0,-0.3)--(-0.45,0)--cycle;} & Percabangan alur berdasarkan kondisi. \\\hline
+\emph{Fork/Join} & \ThesisSymbol{\fill (0,0) rectangle (1.5,0.09);} & Pemecahan atau penggabungan aliran paralel. \\\hline
+\emph{Swimlane} & \ThesisSymbol{\draw (0,0) rectangle (1.6,0.9) (0.8,0)--(0.8,0.9) (0,0.65)--(1.6,0.65);} & Pembagian aktivitas menurut pelakunya. \\\hline
+\emph{Final Node} & \ThesisSymbol{\draw (0,0) circle (0.19);\fill (0,0) circle (0.11);} & Titik akhir rangkaian aktivitas. \\\hline
+\end{ThesisSymbolTable}
+
+\begin{ThesisSymbolTable}{Simbol \emph{Sequence Diagram}}
+\emph{Lifeline} & \ThesisSymbol{\draw (0,0.6) rectangle (1.2,0.95);\draw[dashed] (0.6,0.6)--(0.6,0);} & Keberadaan partisipan selama interaksi berlangsung. \\\hline
+\emph{Activation Bar} & \ThesisSymbol{\draw[dashed] (0,1)--(0,0.8) (0,0.2)--(0,0);\draw (-0.08,0.2) rectangle (0.08,0.8);} & Rentang waktu partisipan menjalankan proses. \\\hline
+\emph{Message} & \ThesisSymbol{\draw[-{Triangle}] (0,0)--(1.6,0);} & Pesan atau perintah kepada partisipan lain. \\\hline
+\emph{Return} & \ThesisSymbol{\draw[dashed,-{Straight Barb}] (1.6,0)--(0,0);} & Balasan atas pesan yang diterima. \\\hline
+\emph{Destroy Marker} & \ThesisSymbol{\draw[thick] (-0.18,-0.18)--(0.18,0.18) (-0.18,0.18)--(0.18,-0.18);} & Akhir siklus hidup partisipan. \\\hline
+\end{ThesisSymbolTable}
+
+\begin{ThesisSymbolTable}{Simbol \emph{Class Diagram}}
+\emph{Class} & \ThesisSymbol{\draw (0,0) rectangle (1.3,1) (0,0.33)--(1.3,0.33) (0,0.66)--(1.3,0.66);} & Kelas dengan nama, atribut, dan operasi. \\\hline
+\emph{Association} & \ThesisSymbol{\draw (0,0)--(1.6,0);} & Hubungan antarkelas. \\\hline
+\emph{Aggregation} & \ThesisSymbol{\draw[-{Diamond[open,length=9pt,width=6pt]}] (0,0)--(1.6,0);} & Hubungan keseluruhan dan bagian; bagian dapat berdiri sendiri. \\\hline
+\emph{Composition} & \ThesisSymbol{\draw[-{Diamond[length=9pt,width=6pt]}] (0,0)--(1.6,0);} & Hubungan keseluruhan dan bagian; bagian bergantung pada keseluruhan. \\\hline
+\emph{Generalization} & \ThesisSymbol{\draw[-{Triangle[open,length=7pt,width=7pt]}] (0,0)--(1.6,0);} & Pewarisan dari kelas khusus ke kelas umum. \\\hline
+\emph{Dependency} & \ThesisSymbol{\draw[dashed,-{Straight Barb}] (0,0)--(1.6,0);} & Ketergantungan suatu kelas pada kelas lain. \\\hline
+\end{ThesisSymbolTable}

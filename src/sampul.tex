@@ -1,16 +1,21 @@
+% Urutan sampul: judul, logo, nama/NIM, lalu program studi sampai tahun.
+% Logo tidak disertakan. Simpan logo resmi sebagai gambar/logo-upnvj.png.
 \begin{titlepage}
-\centering\singlespacing
-\vspace*{1cm}
-{\bfseries\judulid\par}
-\vspace{1.5cm}
-\fbox{\parbox[c][3cm][c]{3cm}{\centering LOGO\\UNIVERSITAS}}
-\vspace{1.5cm}
-\par\textbf{\jenisnaskah}\par
-\vspace{1cm}
-\penulis\par\nim\par
-\vfill
-\textbf{\universitas}\par
-\textbf{\fakultas}\par
-\textbf{\programstudi}\par
+\thispagestyle{empty}
+\begingroup\centering\setstretch{1}\setlength{\parskip}{0pt}
+{\normalsize\bfseries\MakeUppercase{\judulid}\par}
+\vspace{\stretch{1}}
+\IfFileExists{gambar/logo-upnvj.png}%
+  {\includegraphics[width=3.2cm,height=3.2cm,keepaspectratio]{gambar/logo-upnvj.png}}%
+  {\fbox{\parbox[c][3cm][c]{3cm}{\centering LOGO\\UPNVJ}}}\par
+\vspace{\stretch{1}}
+\textbf{\MakeUppercase{\penulis}}\par
+\textbf{NIM \nim}\par
+\vspace{\stretch{1.3}}
+\textbf{\MakeUppercase{\programstudi}}\par
+\textbf{\MakeUppercase{\fakultas}}\par
+\textbf{\MakeUppercase{\universitas}}\par
+\textbf{\MakeUppercase{\kotakampus}}\par
 \textbf{\tahun}\par
+\endgroup
 \end{titlepage}

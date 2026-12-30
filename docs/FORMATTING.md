@@ -55,11 +55,41 @@ Panggil `\ThesisTableSetup` dalam grup sebelum tabel. Rumus lebar kolom harus me
 \end{thesisfigure}
 ```
 
-Untuk diagram lebar gunakan `landscape` dari pdflscape. Penomoran halaman landscape sudah diatur profil. Gunakan label sumber gambar yang benar; jangan menulis “dokumentasi penulis” jika aset berasal dari publikasi lain. `\ThesisFigureSource{...}` tersedia bila sumber perlu dicantumkan.
+Bila gambar berasal dari publikasi lain, tulis sumber tepat setelah `\label`:
+
+```tex
+\caption{Contoh \emph{Use Case Diagram}}\label{fig:contoh}
+\ThesisFigureSource{(Penulis et al., 2025)}
+```
+
+Untuk diagram lebar gunakan `landscape` dari pdflscape. Penomoran halaman landscape sudah diatur profil. Gunakan label sumber gambar yang benar; jangan menulis “dokumentasi penulis” jika aset berasal dari publikasi lain. Contoh halaman landscape dan tabel panjang ada di Bab IV.
 
 `\ThesisProcedureStep{Judul langkah.}{Uraian.}` digunakan dalam `enumerate` untuk menjaga judul dan uraian singkat bersama. Hindari uraian satu butir yang lebih panjang dari satu halaman.
 
+## Rumus
+
+Tempatkan rumus dalam `ThesisFormulaBlock`, lalu jelaskan variabelnya sebagai daftar:
+
+```tex
+\begin{ThesisFormulaBlock}
+\ThesisFormula{\boxed{P=\frac{a}{b}\times100\%}}
+\ThesisFormulaLegend{$P$ & persentase\\ $a$ & bagian yang diukur\\ $b$ & keseluruhan}
+\end{ThesisFormulaBlock}
+```
+
+## Daftar Simbol
+
+Sunting `src/simbol.tex` dan hapus simbol yang tidak dipakai. Tabelnya tidak bernomor dan tidak masuk Daftar Tabel. Untuk mematikan seluruh daftar, ganti `\daftarsimboltrue` menjadi `\daftarsimbolfalse` di `laporan.tex`.
+
+## Gaya bahasa
+
+- Hindari kata "misalnya" karena memberi kesan tidak pasti. Sebutkan butirnya dengan "yaitu" atau "termasuk".
+- Istilah Inggris dimiringkan, termasuk di judul dan caption. Singkatan (UAT, UML) tetap tegak.
+- Tulis pernyataan pasti hanya untuk hal yang didukung data atau sumber.
+
 ## Referensi
+
+Sitasi ditulis manual: `(Contoh, 2025)`, `(Contoh \& Rekaan, 2025)`, atau `(Contoh et al., 2025)` untuk tiga penulis atau lebih. Entri [CONTOH FIKTIF] di `src/pustaka.tex` hanya menunjukkan format dan harus dihapus.
 
 Default memakai `src/pustaka.tex` agar materi hasil impor dapat ditinjau tanpa mengasumsikan gaya sitasi kampus. Masukkan referensi asli, bukan placeholder. Untuk BibTeX, isi `referensi/pustaka.bib`, gunakan `\citep{key}`/`\citet{key}`, lalu ganti blok `\chapter*{DAFTAR PUSTAKA}` beserta `thesisbibliography` di `laporan.tex` dengan:
 

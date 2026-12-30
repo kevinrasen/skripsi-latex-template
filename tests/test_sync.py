@@ -64,6 +64,10 @@ class SyncTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'isi naskah'):
             self.plan()
 
+    def test_symbol_list_is_content(self):
+        self.assertTrue(sync.allowed('src/simbol.tex'))
+        self.assertFalse(sync.allowed('src/sampul.tex'))
+
     def test_tampered_snapshot_is_rejected(self):
         plan = self.plan()
         (self.root / '.sync/plans' / plan / 'after/bab/bab1.tex').write_text('tampered')
