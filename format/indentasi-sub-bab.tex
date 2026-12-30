@@ -1,0 +1,19 @@
+% Scope menggeser semua isi; parameter merupakan indentasi absolut dari margin.
+\newlength{\ThesisLevelIndent}
+\newlength{\ThesisScopeDelta}
+\setlength{\ThesisLevelIndent}{0pt}
+\newenvironment{thesisscope}[1]{%
+  \par\begingroup
+  \setlength{\ThesisScopeDelta}{#1}%
+  \addtolength{\ThesisScopeDelta}{-\ThesisLevelIndent}%
+  \setlength{\ThesisLevelIndent}{#1}%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{\ThesisScopeDelta}\setlength{\rightmargin}{0pt}%
+    \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{6pt}\setlength{\itemsep}{0pt}%
+    \setlength{\listparindent}{1.27cm}}%
+  \item\relax
+  \setlength{\parindent}{1.27cm}\setlength{\parskip}{6pt}%
+  \titlespacing{\subsection}{0pt}{12pt}{6pt}%
+  \titlespacing{\subsubsection}{0pt}{12pt}{6pt}%
+}{\par\end{list}\endgroup}

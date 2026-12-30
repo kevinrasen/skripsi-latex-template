@@ -1,0 +1,33 @@
+name: macOS template checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install TeX and document converter
+        run: brew install tectonic pandoc
+      - name: Check environment
+        run: python3 scripts/build.py --doctor
+      - name: Test import, conflict protection, and rollback
+        run: python3 -m unittest discover -s tests -v
+      - name: Compile template with Times New Roman
+        run: python3 scripts/build.py
+      - name: Keep PDF and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: template-pdf-macos
+          path: |
+            build/laporan.pdf
+            build/laporan.log
+          retention-days: 7

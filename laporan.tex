@@ -1,0 +1,30 @@
+% !TeX program = tectonic
+\documentclass[12pt,a4paper,onecolumn,oneside,final]{report}
+\input{src/identitas}
+\input{format/packages}
+\input{format/indentasi-sub-bab}
+\input{format/upnvj}
+\begin{document}
+\input{src/sampul}
+\pagenumbering{roman}
+\input{src/abstrak}
+\begin{spacing}{1}
+\setlength{\parskip}{0pt}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{DAFTAR ISI}\tableofcontents
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{DAFTAR GAMBAR}\listoffigures
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{DAFTAR TABEL}\listoftables
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{DAFTAR LAMPIRAN}\listoflampiran
+\end{spacing}
+\clearpage\ThesisMainMattertrue\pagenumbering{arabic}
+\begin{spacing}{1.5}
+\include{bab/bab1}
+\include{bab/bab2}
+\include{bab/bab3}
+\include{bab/bab4}
+\include{bab/bab5}
+\clearpage\chapter*{DAFTAR PUSTAKA}\addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
+\begin{thesisbibliography}\input{src/pustaka}\end{thesisbibliography}
+\clearpage\chapter*{LAMPIRAN}\addcontentsline{toc}{chapter}{LAMPIRAN}
+\input{src/lampiran}
+\end{spacing}
+\end{document}

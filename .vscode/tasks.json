@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "Skripsi: build", "type": "process", "command": "python3", "args": ["${workspaceFolder}/scripts/build.py"], "problemMatcher": [], "group": {"kind": "build", "isDefault": true}},
+    {"label": "Skripsi: cek perangkat", "type": "process", "command": "python3", "args": ["${workspaceFolder}/scripts/build.py", "--doctor"], "problemMatcher": []}
+  ]
+}

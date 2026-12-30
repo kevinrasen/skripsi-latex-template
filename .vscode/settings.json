@@ -1,0 +1,14 @@
+{
+  "latex-workshop.latex.tools": [
+    {"name": "template-python", "command": "python3", "args": ["%DIR%/scripts/build.py"], "cwd": "%DIR%"}
+  ],
+  "latex-workshop.latex.recipes": [{"name": "Skripsi - Tectonic", "tools": ["template-python"]}],
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.latex.autoClean.run": "never",
+  "files.exclude": {"**/__pycache__": true},
+  "files.watcherExclude": {"**/.sync/**": true, "**/staging/**": true},
+  "editor.wordWrap": "on"
+}

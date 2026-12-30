@@ -1,0 +1,24 @@
+% !TeX root = ../laporan.tex
+\chapter{METODE PENELITIAN}
+\section{Tahapan Penelitian}
+\belumdiisi{Tahapan sesuai metode penelitian Anda. Gambar berikut hanya contoh tata letak.}
+\begin{thesisfigure}
+\begin{tikzpicture}[node distance=0.7cm, every node/.style={draw,rounded corners,align=center,text width=5cm,minimum height=0.9cm},>=Stealth]
+\node (a) {Identifikasi masalah};
+\node (b) [below=of a] {Pengumpulan data};
+\node (c) [below=of b] {Analisis dan pengolahan};
+\node (d) [below=of c] {Evaluasi dan pelaporan};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);
+\end{tikzpicture}
+\caption{Contoh Alur Tahapan Penelitian}\label{fig:tahapan}
+\end{thesisfigure}
+\section{Teknik Pengumpulan Data}
+\belumdiisi{Sumber, prosedur, instrumen, dan cara memperoleh data.}
+\section{Perangkat Penelitian}
+\begingroup\ThesisTableSetup
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.30\TableTextWidth-2\tabcolsep}>{\RaggedRight\arraybackslash}p{0.70\TableTextWidth-2\tabcolsep}}
+\caption{Contoh Tabel Perangkat Lunak Tanpa Garis}\label{tab:perangkat}\\
+\textbf{Perangkat} & \textbf{Penggunaan}\\
+LaTeX & Penyusunan naskah\\
+VS Code & Penyuntingan sumber dan pratinjau\\
+\end{longtable}\endgroup

@@ -1,0 +1,22 @@
+\usepackage[indonesian]{babel}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{}{\PackageError{skripsi}{Times New Roman tidak tersedia}{Pasang font Times New Roman yang berlisensi melalui Font Book lalu ulangi build.}}
+\usepackage{setspace,ragged2e,graphicx,float,indentfirst}
+\usepackage{tocloft,titlesec,caption,subcaption}
+\usepackage{tabularx,multirow,longtable,booktabs,array,calc}
+\usepackage{geometry,amsmath,amssymb,pdflscape,enumitem,etoolbox}
+\usepackage[section]{placeins}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xurl,hyperref}
+\hypersetup{hidelinks,breaklinks=true,hypertexnames=false,pdftitle={\judulid},pdfauthor={\penulis}}
+\newlength{\TableTextWidth}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{\begingroup\let\oldincludegraphics\includegraphics\renewcommand{\includegraphics}[2][]{\oldincludegraphics[width=\linewidth,height=0.7\textheight,keepaspectratio]{##2}}#1\endgroup}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\pandocempty}{}
+\newcounter{none}
+% Wrapper yang menjaga gambar di dalam indentasi subbab.
+\newenvironment{thesisfigure}{\begin{figure}[H]\noindent\hspace*{\ThesisLevelIndent}\begin{minipage}{\dimexpr\columnwidth-\ThesisLevelIndent\relax}\centering}{\end{minipage}\end{figure}}
+\newcommand{\belumdiisi}[1]{\textbf{[PERLU DIISI: #1]}}

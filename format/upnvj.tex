@@ -1,0 +1,165 @@
+% Profil format komunitas, bukan template resmi universitas.
+\geometry{a4paper,left=4cm,right=3cm,top=3cm,bottom=3cm,headheight=12pt,headsep=\dimexpr1.75cm-12pt\relax,footskip=1.75cm}
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{6pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\tolerance=2000
+\emergencystretch=3em
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\hbadness=1000
+% Tanpa pemenggalan kata: kelonggaran penyempitan spasi antarkata (1,5 x bawaan)
+% mengurangi baris rata kiri-kanan yang terlalu renggang. Tanpa microtype agar
+% tanda baca tidak melewati batas kanan.
+\setmainfont{Times New Roman}[WordSpace={1,1,1.5}]
+
+
+% Angka bab dan label bertingkat tetap otomatis, termasuk bookmark/daftar isi.
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\titleformat{\chapter}[block]{\normalfont\normalsize\bfseries\centering\singlespacing}{BAB \thechapter.}{0.4em}{}
+\titleformat{name=\chapter,numberless}[block]{\normalfont\normalsize\bfseries\centering\singlespacing}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-20pt}{12pt}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\makebox[1cm][l]{\thesection.}}{0pt}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\makebox[1.27cm][l]{\thesubsection.}}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\makebox[1.6cm][l]{\thesubsubsection.}}{0pt}{}
+\titlespacing{\section}{0pt}{12pt}{6pt}
+\titlespacing{\subsection}{1cm}{12pt}{6pt}
+\titlespacing{\subsubsection}{2cm}{12pt}{6pt}
+\setlist{topsep=6pt,partopsep=0pt,itemsep=0pt,parsep=0pt}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.27cm,labelindent=0pt,labelsep=0.35cm,align=left}
+\setlist[enumerate,2]{label=\alph*.,leftmargin=1cm,labelsep=0.3cm}
+\setlist[itemize,1]{leftmargin=1.27cm,labelsep=0.35cm}
+
+% Footer hanya nomor halaman, termasuk landscape.
+\usepackage{fancyhdr}
+\newif\ifThesisLandscape
+\ThesisLandscapefalse
+\newif\ifThesisMainMatter
+\ThesisMainMatterfalse
+\newcommand{\ThesisPageFields}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[L]{}%
+  \fancyfoot[C]{\ifThesisLandscape\else\normalfont\normalsize\thepage\fi}}
+\pagestyle{fancy}\ThesisPageFields
+\fancypagestyle{plain}{\ThesisPageFields}
+
+% Daftar tetap dihasilkan LaTeX; judul dan tab nomor dibuat konsisten.
+\addto\captionsindonesian{%
+  \renewcommand{\contentsname}{DAFTAR ISI}%
+  \renewcommand{\listfigurename}{DAFTAR GAMBAR}%
+  \renewcommand{\listtablename}{DAFTAR TABEL}}
+\renewcommand{\cfttoctitlefont}{\hfill\normalfont\normalsize\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\normalfont\normalsize\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\normalfont\normalsize\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{0pt}\setlength{\cftaftertoctitleskip}{12pt}
+\setlength{\cftbeforeloftitleskip}{0pt}\setlength{\cftafterloftitleskip}{12pt}
+\setlength{\cftbeforelottitleskip}{0pt}\setlength{\cftafterlottitleskip}{12pt}
+\renewcommand{\cftchapfont}{\normalfont}\renewcommand{\cftchappagefont}{\normalfont}
+\renewcommand{\cftchappresnum}{BAB }\renewcommand{\cftchapaftersnum}{.\space}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\renewcommand{\cftsubsubsecaftersnum}{.}
+\renewcommand{\cftchapdotsep}{\cftdotsep}
+\cftsetindents{chap}{0pt}{1.8cm}
+\cftsetindents{sec}{0.423cm}{1.1cm}
+\cftsetindents{subsec}{0.847cm}{1.5cm}
+\cftsetindents{subsubsec}{1.27cm}{1.8cm}
+\setlength{\cftbeforechapskip}{5pt}
+\setlength{\cftbeforesecskip}{5pt}
+\setlength{\cftbeforesubsecskip}{5pt}
+\setlength{\cftbeforesubsubsecskip}{5pt}
+\cftsetpnumwidth{1cm}\cftsetrmarg{1.2cm}
+\urlstyle{same}
+
+
+% Caption dan nomor mengikuti bab; label internal dipertahankan.
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\captionsetup{font={normalfont,normalsize,stretch=1},labelfont=normalfont,textfont=normalfont,labelsep=period,justification=centering,singlelinecheck=false,skip=6pt}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+% Sumber gambar tepat di bawah caption, rata tengah, spasi tunggal (revisi 30 Des 2026).
+\newcommand{\ThesisFigureSource}[1]{\par\vspace{2pt}{\setlength{\parskip}{0pt}\noindent\centering\linespread{1}\selectfont Sumber: #1\par}\vspace{-12pt}}
+\setlength{\intextsep}{12pt}
+\setlength{\textfloatsep}{12pt}
+\renewcommand{\cftfigpresnum}{Gambar }
+\renewcommand{\cftfigaftersnum}{.\space}
+\renewcommand{\cfttabpresnum}{Tabel }
+\renewcommand{\cfttabaftersnum}{.\space}
+\cftsetindents{fig}{0pt}{2.4cm}
+\cftsetindents{tab}{0pt}{2.1cm}
+\setlength{\cftbeforefigskip}{5pt}
+\setlength{\cftbeforetabskip}{5pt}
+
+% Lebar tabel dihitung dari linewidth; padding/border masuk rumus kolom.
+\usepackage{needspace}
+\newcommand{\ThesisTableSetup}{%
+  \hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+  \setlength{\TableTextWidth}{\linewidth}%
+  \setlength{\tabcolsep}{5pt}%
+  \setlength{\arrayrulewidth}{1pt}%
+  \setlength{\extrarowheight}{2pt}%
+  \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+  \setstretch{1}\normalsize}
+% Judul butir (daftar satu item) langsung diikuti paragraf: jarak setara spasi baris.
+\newcommand{\ThesisListHeadingGap}{\par\nobreak\vspace{-\dimexpr 6pt+\parskip\relax}}
+% Rumus UAT: tanpa jarak display tambahan dan tidak dipisah antarhalaman.
+\newenvironment{ThesisFormulaBlock}{\par\nopagebreak\noindent\begin{minipage}{\linewidth}%
+  \setlength{\parindent}{1.27cm}\setlength{\parskip}{6pt}}{\end{minipage}\par}
+\newcommand{\ThesisFormula}[1]{\par\vspace{6pt}{\centering$\displaystyle #1$\par}\vspace{6pt}}
+% Uraian berbentuk quote tepat setelah judul butir: tanpa jarak atas tambahan.
+\newenvironment{ThesisHeadingQuote}{\list{}{\rightmargin0pt\topsep0pt\partopsep0pt}\item\relax}{\endlist}
+% Keep each numbered procedure and its description on the same page.
+\newcommand{\ThesisProcedureStep}[2]{%
+  \Needspace{7\baselineskip}\item\begin{samepage}%
+  \textbf{#1}\par\nobreak #2\par\end{samepage}}
+\newcommand{\ThesisResearchTableSetup}{\ThesisTableSetup\Needspace{13\baselineskip}}
+\BeforeBeginEnvironment{longtable}{\Needspace{8\baselineskip}}
+\AtBeginEnvironment{longtable}{%
+  \hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+  \setlength{\LTleft}{\ThesisLevelIndent}\setlength{\LTright}{0pt plus 1fill}%
+  \setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}}
+
+% Pustaka tetap memakai entri dan sitasi yang ada; hanya bentuk paragraf diubah.
+\newenvironment{thesisbibliography}{%
+  \par\begingroup\setstretch{1}\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}%
+  \everypar{\hangindent=0.75cm\hangafter=1\relax}%
+}{\par\endgroup}
+
+% Daftar lampiran dihasilkan dari isi yang tersedia.
+\newlistof{lampiran}{loa}{DAFTAR LAMPIRAN}
+\renewcommand{\cftloatitlefont}{\hfill\normalfont\normalsize\bfseries}
+\renewcommand{\cftafterloatitle}{\hfill}
+\setlength{\cftbeforeloatitleskip}{0pt}\setlength{\cftafterloatitleskip}{12pt}
+\renewcommand{\cftlampiranpresnum}{Lampiran }
+\renewcommand{\cftlampiranaftersnum}{.\space}
+\cftsetindents{lampiran}{0pt}{2.6cm}
+\setlength{\cftbeforelampiranskip}{5pt}
+\newcommand{\ThesisAppendix}[2]{%
+  \par\Needspace{10\baselineskip}\refstepcounter{lampiran}\label{#2}%
+  \addcontentsline{loa}{lampiran}{\protect\numberline{\thelampiran}#1}%
+  \noindent\textbf{Lampiran \thelampiran. #1}\par\nobreak}
+
+
+% pdflscape memutar halaman; margin dan footer dijaga dalam orientasi baca.
+\BeforeBeginEnvironment{landscape}{%
+  \newgeometry{left=3cm,right=3cm,top=3cm,bottom=4cm,headheight=12pt,headsep=\dimexpr1.75cm-12pt\relax,footskip=1.75cm}%
+  \ThesisLandscapetrue}
+\AfterEndEnvironment{landscape}{\ThesisLandscapefalse\restoregeometry}
+\AddToHook{shipout/foreground}{%
+  \ifThesisLandscape
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[rotate=90,anchor=south,inner sep=0pt] at ([xshift=-1.25cm,yshift=0.5cm]current page.east) {\normalfont\normalsize\thepage};
+    \end{tikzpicture}%
+  \fi}
