@@ -29,8 +29,8 @@
 \titleformat{\subsection}{\normalfont\normalsize\bfseries}{\makebox[1.27cm][l]{\thesubsection.}}{0pt}{}
 \titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\makebox[1.6cm][l]{\thesubsubsection.}}{0pt}{}
 \titlespacing{\section}{0pt}{12pt}{6pt}
-\titlespacing{\subsection}{1cm}{12pt}{6pt}
-\titlespacing{\subsubsection}{2cm}{12pt}{6pt}
+\titlespacing{\subsection}{1.27cm}{12pt}{6pt}
+\titlespacing{\subsubsection}{2.54cm}{12pt}{6pt}
 \setlist{topsep=6pt,partopsep=0pt,itemsep=0pt,parsep=0pt}
 \setlist[enumerate,1]{label=\arabic*.,leftmargin=\ThesisParIndent,labelindent=0pt,labelsep=0.35cm,align=left}
 \setlist[enumerate,2]{label=\alph*.,leftmargin=1cm,labelsep=0.3cm}
@@ -119,7 +119,7 @@
   \setlength{\parindent}{\ThesisParIndent}\setlength{\parskip}{6pt}}{\end{minipage}\par}
 \newcommand{\ThesisFormula}[1]{\par\vspace{6pt}{\centering$\displaystyle #1$\par}\vspace{6pt}}
 % Uraian berbentuk quote tepat setelah judul butir: tanpa jarak atas tambahan.
-\newenvironment{ThesisHeadingQuote}{\list{}{\rightmargin0pt\topsep0pt\partopsep0pt}\item\relax}{\endlist}
+\newenvironment{ThesisHeadingQuote}{\list{}{\leftmargin\ThesisParIndent\rightmargin0pt\topsep0pt\partopsep0pt}\item\relax}{\endlist}
 % Keep each numbered procedure and its description on the same page.
 \newcommand{\ThesisProcedureStep}[2]{%
   \Needspace{7\baselineskip}\item\begin{samepage}%

@@ -31,22 +31,24 @@ Buka folder proyek, lalu kirim prompt ini ke agent:
 
 Agent akan memeriksa perangkat, menanyakan identitas Anda, membuat PDF pertama, lalu melanjutkan ke draft atau Bab I. Aturan kerjanya ada di `AGENTS.md`; `CLAUDE.md` mengarahkan Claude Code ke berkas yang sama.
 
-## Sudah punya draft?
+## Sinkronisasi draft Word ke LaTeX
 
-Impor memerlukan Python 3.10+ dan [Pandoc](https://pandoc.org/installing.html). Salin draft ke `inbox/` atau lampirkan draft melalui agent dan minta disimpan ke folder tersebut. Kemudian kirim prompt berikut:
+Diperlukan Python 3.10+ dan [Pandoc](https://pandoc.org/installing.html). Agent menjalankan perintahnya; Anda menyiapkan draft, meninjau usulan, dan menyetujui.
 
-> Baca AGENTS.md dan docs/SINKRONISASI.md. Impor draft saya dari inbox/ ke staging menggunakan scripts/sync.py. Petakan seluruh bagian ke template LaTeX, pertahankan isi dan sumber aslinya, serta catat bagian yang belum dapat dipastikan. Buat proposal per bab, tampilkan ringkasan perubahan dan diff sebelum apply. Setelah saya menyetujui, terapkan melalui sync.py, compile, lalu periksa PDF. Jangan mengarang data atau referensi dan jangan mengubah format template.
+| Tahap | Yang Anda lakukan | Yang dilakukan agent |
+| --- | --- | --- |
+| 1. Siapkan | Simpan draft (`.docx`, `.md`, atau `.txt`) di `inbox/` | - |
+| 2. Impor | Kirim prompt: *Baca dan jalankan prompts/01-impor-draft.md untuk inbox/nama-draft.docx.* | Mengubah draft menjadi bahan di `staging/`; bab aktif belum berubah |
+| 3. Tinjau | Baca ringkasan dan diff, lalu jawab bagian yang ditandai belum pasti | Menyusun usulan per bab dan menunjukkan perbedaannya |
+| 4. Terapkan | Nyatakan setuju | Menjalankan `apply`, build, dan memeriksa PDF |
+| 5. Periksa | Bandingkan `build/laporan.pdf` dengan draft, terutama tabel, gambar, rumus, dan sitasi | Memperbaiki temuan Anda |
+| Batalkan | Minta: *Rollback sinkronisasi terakhir.* | Mengembalikan berkas ke isi sebelumnya |
 
-**DOCX, Markdown, dan TXT** dapat dikonversi ke staging. **PDF/scan** dipakai sebagai referensi dan membutuhkan ekstraksi/OCR serta pemeriksaan tambahan; alat impor tidak menjanjikan konversi PDF sempurna.
+**Ada revisi Word berikutnya?** Simpan sebagai berkas baru di `inbox/`, lalu kirim: *Baca dan jalankan prompts/02-sinkronisasi-revisi.md untuk inbox/nama-revisi.docx.* Suntingan LaTeX yang sudah ada tidak ditimpa diam-diam; bagian yang bertentangan ditunjukkan kepada Anda.
 
-Alur kerja:
+**Arahnya hanya Word ke LaTeX.** Perubahan di LaTeX tidak kembali ke Word. Setelah impor pertama, sebaiknya lanjutkan menulis di LaTeX. PDF dan hasil scan tidak dapat diimpor otomatis.
 
-```text
-draft asli → impor ke staging → pemetaan bab + pemeriksaan isi
-           → proposal → review diff → apply → compile → cek PDF
-```
-
-Impor menghasilkan teks dan media, bukan langsung mengganti seluruh skripsi. Codex/pengguna menyusun hasil konversi ke struktur bab. Tabel kompleks, rumus, sitasi, gambar, penomoran manual, dan heading Word harus diperiksa. Sinkronisasi berikutnya membandingkan draft baru dengan LaTeX aktif; perubahan manual dilindungi dengan hash dan snapshot rollback.
+Impor menghasilkan teks dan media, bukan langsung mengganti seluruh skripsi. Agent atau pengguna menyusun hasil konversi ke struktur bab. Tabel kompleks, rumus, sitasi, gambar, penomoran manual, dan heading Word harus diperiksa. Sinkronisasi berikutnya membandingkan draft baru dengan LaTeX aktif; perubahan manual dilindungi dengan hash dan snapshot rollback.
 
 Langkah manual: **[Sinkronisasi & rollback](docs/SINKRONISASI.md)**. Prompt untuk setiap tahap tersedia di **[prompts/](prompts/)**.
 
@@ -63,13 +65,13 @@ Langkah manual: **[Sinkronisasi & rollback](docs/SINKRONISASI.md)**. Prompt untu
 | `gambar/` | Gambar yang sudah diperiksa untuk naskah |
 | `format/` | Konfigurasi format; bukan tempat mengisi penelitian |
 | `inbox/`, `staging/`, `.sync/` | Sumber impor, proposal, dan cadangan lokal; diabaikan Git |
-| `AGENTS.md` | Aturan kerja untuk Codex/agen AI |
+| `AGENTS.md` | Aturan kerja untuk agen AI |
 
 ## Format yang disediakan
 
 - A4, margin kiri 4 cm; kanan, atas, dan bawah 3 cm.
 - Times New Roman 12 pt, isi 1,5 spasi, awal paragraf segaris dengan teks judul subbab, jarak setelah paragraf 6 pt.
-- Judul bertingkat `1.1.`, `1.1.1.`, `1.1.1.1.`; isi level subbab mengikuti indentasi 0/1/2 cm.
+- Judul bertingkat `1.1.`, `1.1.1.`, `1.1.1.1.`; nomor subbab segaris dengan teks judul di atasnya (indentasi 0/1,27/2,54 cm).
 - Bab Arab; daftar awal Romawi kecil; nomor halaman di tengah bawah.
 - Gambar dan tabel bernomor per bab; caption menulis istilah Inggris dengan `\emph{...}`.
 - Tabel tidak melampaui lebar isi; pemenggalan kata otomatis dinonaktifkan.

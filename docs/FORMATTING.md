@@ -9,7 +9,7 @@ Profil aktif berada di `format/upnvj.tex`. Nilainya disalin dari konfigurasi nas
 | Font | Times New Roman 12 pt |
 | Isi | 1,5 spasi, baris pertama segaris dengan teks judul (1,27 cm; 1,6 cm pada level 1.1.1.1.), setelah paragraf 6 pt |
 | Heading | 12 pt bold; sebelum 12 pt, sesudah 6 pt untuk subbab |
-| Level | section 0 cm, subsection 1 cm, subsubsection 2 cm |
+| Level | section 0 cm, subsection 1,27 cm, subsubsection 2,54 cm; nomor segaris dengan teks judul level di atasnya |
 | Footer | nomor halaman tengah; cover tanpa nomor |
 | Penomoran | bab Arab; gambar/tabel per bab; bagian awal Romawi kecil |
 | Caption | 12 pt, spasi tunggal, tengah; tabel di atas, gambar di bawah |
@@ -21,12 +21,12 @@ Profil aktif berada di `format/upnvj.tex`. Nilainya disalin dari konfigurasi nas
 ```tex
 \section{Judul Section}
 Paragraf level utama.
-\begin{thesisscope}{1cm}
+\begin{thesisscope}{1.27cm}
 \subsection{Judul Subsection}
-Paragraf dan elemen lain mengikuti indentasi satu sentimeter.
-\begin{thesisscope}{2cm}
+Paragraf dan elemen lain mengikuti indentasi 1,27 cm.
+\begin{thesisscope}{2.54cm}
 \subsubsection{Judul Subsubsection}
-Paragraf level dua sentimeter.
+Paragraf level 2,54 cm.
 \end{thesisscope}
 \end{thesisscope}
 ```

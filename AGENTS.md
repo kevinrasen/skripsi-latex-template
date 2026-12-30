@@ -27,7 +27,7 @@ Baca README.md, docs/FORMATTING.md, dan docs/SINKRONISASI.md. Periksa keadaan Gi
 ## Format
 
 - Pertahankan profil A4 4/3/3/3 cm, Times New Roman 12, isi 1,5 spasi, awal paragraf segaris dengan teks judul (1,27 cm; 1,6 cm pada level 1.1.1.1.) dan after 6 pt.
-- Section 0 cm, subsection 1 cm, subsubsection 2 cm memakai thesisscope, termasuk tabel/gambar/paragraf di dalamnya.
+- Section 0 cm, subsection 1,27 cm, subsubsection 2,54 cm (nomor segaris dengan teks judul induk) memakai thesisscope, termasuk tabel/gambar/paragraf di dalamnya.
 - Nomor heading/gambar/tabel otomatis. Caption gambar di bawah, tabel di atas. Semua elemen di dalam margin.
 - Italic hanya istilah Inggris; kata Indonesia tetap tegak. Jangan memiringkan seluruh judul campuran.
 - Jangan memakai kata "misalnya" dalam naskah; tulis pernyataan pasti dengan "yaitu" atau "termasuk". Jangan mengubah hal yang belum terbukti menjadi pasti; tandai `[PERLU KONFIRMASI: ...]`.
