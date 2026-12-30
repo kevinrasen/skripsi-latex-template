@@ -4,7 +4,7 @@
 
 1. Pasang [VS Code](https://code.visualstudio.com/).
 2. Pilih **salah satu** LaTeX. Bila sudah ada, lewati langkah ini.
-   - **[TeX Live](https://www.tug.org/texlive/windows.html):** lengkap, tetapi unduhannya besar. Pakai recipe 1.
+   - **[TeX Live](https://www.tug.org/texlive/windows.html):** lengkap, tetapi unduhannya besar. Pakai recipe 1. Pada instalasi yang tidak penuh, tambahkan dukungan bahasa Indonesia: `tlmgr install babel-indonesian`.
    - **[MiKTeX](https://miktex.org/download):** izinkan pemasangan paket otomatis (*install missing packages on-the-fly*). Pakai recipe 2.
    - **[Tectonic](https://tectonic-typesetting.github.io/latest.html):** paling ringan. Ekstrak `tectonic.exe` ke folder `tools/` di proyek lalu pakai recipe 4 (memerlukan Python), atau tambahkan ke PATH dan pakai recipe 3.
 3. Pastikan **Times New Roman** (Regular, Bold, Italic, Bold Italic) ada di Settings > Personalization > Fonts.

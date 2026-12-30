@@ -2,7 +2,7 @@
 
 ## Persiapan
 
-1. Instal VS Code. Bila [MacTeX](https://www.tug.org/mactex/) sudah terpasang, lanjut ke langkah 5; Homebrew, Python, dan Tectonic tidak wajib. Bila belum, instal Homebrew melalui situs resminya.
+1. Instal VS Code. Bila [MacTeX](https://www.tug.org/mactex/) sudah terpasang, lanjut ke langkah 5; Homebrew, Python, dan Tectonic tidak wajib. Pada BasicTeX atau instalasi yang tidak penuh, jalankan `sudo tlmgr install collection-latexextra babel-indonesian latexmk`. Bila LaTeX belum ada, instal Homebrew melalui situs resminya.
 2. Ikuti petunjuk Homebrew untuk mengaktifkan `brew shellenv` di shell Anda. Homebrew memakai `/opt/homebrew` pada Apple Silicon dan `/usr/local` pada Intel.
 3. Jalankan `brew install tectonic`. Untuk impor draft Word, tambahkan `brew install python pandoc`.
 4. Bila memakai Python, pastikan `python3 --version` menunjukkan Python 3.10 atau lebih baru.
