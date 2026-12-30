@@ -20,3 +20,9 @@ Publikasi sebagai repository publik GitHub Template sesuai tujuan berbagi. Repos
 - Contoh: sumber gambar, tabel panjang, landscape, keterangan rumus, sitasi dan pustaka fiktif bertanda.
 - Aturan bahasa dan panduan Windows ditambahkan. Impor draft tetap.
 - Di luar cakupan: halaman pengesahan dan pernyataan keaslian, karena belum ada contoh resminya.
+
+## Kemudahan pengguna baru (disetujui pengguna 30 Desember 2026)
+
+- Pengguna dengan VS Code, AI agent, dan LaTeX dapat langsung mulai. Build mendukung TeX Live, MacTeX, MiKTeX, dan Tectonic; Python dan Pandoc hanya untuk impor.
+- Prompt mulai dari nol dan CLAUDE.md ditambahkan.
+- Awal paragraf segaris dengan teks judul pada semua level; baris berikutnya tetap di batas kiri level tersebut.

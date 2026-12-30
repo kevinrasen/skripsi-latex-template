@@ -1,4 +1,7 @@
-build/
+build/*
+!build/bab/
+build/bab/*
+!build/bab/.gitkeep
 staging/*
 !staging/README.md
 inbox/*

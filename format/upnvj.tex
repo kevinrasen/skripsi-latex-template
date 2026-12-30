@@ -25,16 +25,16 @@
 \titleformat{\chapter}[block]{\normalfont\normalsize\bfseries\centering\singlespacing}{BAB \thechapter.}{0.4em}{}
 \titleformat{name=\chapter,numberless}[block]{\normalfont\normalsize\bfseries\centering\singlespacing}{}{0pt}{}
 \titlespacing*{\chapter}{0pt}{-20pt}{12pt}
-\titleformat{\section}{\normalfont\normalsize\bfseries}{\makebox[1cm][l]{\thesection.}}{0pt}{}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\makebox[1.27cm][l]{\thesection.}}{0pt}{}
 \titleformat{\subsection}{\normalfont\normalsize\bfseries}{\makebox[1.27cm][l]{\thesubsection.}}{0pt}{}
 \titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\makebox[1.6cm][l]{\thesubsubsection.}}{0pt}{}
 \titlespacing{\section}{0pt}{12pt}{6pt}
 \titlespacing{\subsection}{1cm}{12pt}{6pt}
 \titlespacing{\subsubsection}{2cm}{12pt}{6pt}
 \setlist{topsep=6pt,partopsep=0pt,itemsep=0pt,parsep=0pt}
-\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.27cm,labelindent=0pt,labelsep=0.35cm,align=left}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=\ThesisParIndent,labelindent=0pt,labelsep=0.35cm,align=left}
 \setlist[enumerate,2]{label=\alph*.,leftmargin=1cm,labelsep=0.3cm}
-\setlist[itemize,1]{leftmargin=1.27cm,labelsep=0.35cm}
+\setlist[itemize,1]{leftmargin=\ThesisParIndent,labelsep=0.35cm}
 
 % Footer hanya nomor halaman, termasuk landscape.
 \usepackage{fancyhdr}
@@ -116,7 +116,7 @@
 \newcommand{\ThesisListHeadingGap}{\par\nobreak\vspace{-\dimexpr 6pt+\parskip\relax}}
 % Rumus UAT: tanpa jarak display tambahan dan tidak dipisah antarhalaman.
 \newenvironment{ThesisFormulaBlock}{\par\nopagebreak\noindent\begin{minipage}{\linewidth}%
-  \setlength{\parindent}{1.27cm}\setlength{\parskip}{6pt}}{\end{minipage}\par}
+  \setlength{\parindent}{\ThesisParIndent}\setlength{\parskip}{6pt}}{\end{minipage}\par}
 \newcommand{\ThesisFormula}[1]{\par\vspace{6pt}{\centering$\displaystyle #1$\par}\vspace{6pt}}
 % Uraian berbentuk quote tepat setelah judul butir: tanpa jarak atas tambahan.
 \newenvironment{ThesisHeadingQuote}{\list{}{\rightmargin0pt\topsep0pt\partopsep0pt}\item\relax}{\endlist}

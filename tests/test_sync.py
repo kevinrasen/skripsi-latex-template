@@ -64,6 +64,19 @@ class SyncTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'isi naskah'):
             self.plan()
 
+    def test_project_opened_through_linked_folder(self):
+        link = self.root.with_name(self.root.name + ' link')
+        if sys.platform == 'win32':
+            import _winapi
+            _winapi.CreateJunction(str(self.root), str(link))
+            self.addCleanup(link.rmdir)
+        else:
+            link.symlink_to(self.root, target_is_directory=True)
+            self.addCleanup(link.unlink)
+        plan = sync.make_plan(link / 'staging/session/proposal', link)
+        sync.transition(plan, root=link)
+        self.assertEqual((self.root / 'bab/bab1.tex').read_text(), 'Revised text')
+
     def test_symbol_list_is_content(self):
         self.assertTrue(sync.allowed('src/simbol.tex'))
         self.assertFalse(sync.allowed('src/sampul.tex'))

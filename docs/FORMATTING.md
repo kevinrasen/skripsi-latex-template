@@ -7,7 +7,7 @@ Profil aktif berada di `format/upnvj.tex`. Nilainya disalin dari konfigurasi nas
 | Kertas | A4, satu sisi |
 | Margin portrait | kiri 4 cm; kanan/atas/bawah 3 cm |
 | Font | Times New Roman 12 pt |
-| Isi | 1,5 spasi, indentasi baris pertama 1,27 cm, setelah paragraf 6 pt |
+| Isi | 1,5 spasi, baris pertama segaris dengan teks judul (1,27 cm; 1,6 cm pada level 1.1.1.1.), setelah paragraf 6 pt |
 | Heading | 12 pt bold; sebelum 12 pt, sesudah 6 pt untuk subbab |
 | Level | section 0 cm, subsection 1 cm, subsubsection 2 cm |
 | Footer | nomor halaman tengah; cover tanpa nomor |

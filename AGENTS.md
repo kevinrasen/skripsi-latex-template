@@ -2,6 +2,8 @@
 
 ## Mulai sesi
 
+Bila src/identitas.tex masih berisi "Nama Mahasiswa", pengguna baru memulai: tawarkan alur prompts/00-mulai-dari-nol.md.
+
 Baca README.md, docs/FORMATTING.md, dan docs/SINKRONISASI.md. Periksa keadaan Git dan revisi manual sebelum mengubah berkas. Tentukan draft sumber berdasarkan keterangan pengguna dan bukti isi; jangan memilih hanya berdasarkan nama “final”.
 
 ## Integritas penelitian
@@ -24,7 +26,7 @@ Baca README.md, docs/FORMATTING.md, dan docs/SINKRONISASI.md. Periksa keadaan Gi
 
 ## Format
 
-- Pertahankan profil A4 4/3/3/3 cm, Times New Roman 12, isi 1,5 spasi, awal paragraf 1,27 cm dan after 6 pt.
+- Pertahankan profil A4 4/3/3/3 cm, Times New Roman 12, isi 1,5 spasi, awal paragraf segaris dengan teks judul (1,27 cm; 1,6 cm pada level 1.1.1.1.) dan after 6 pt.
 - Section 0 cm, subsection 1 cm, subsubsection 2 cm memakai thesisscope, termasuk tabel/gambar/paragraf di dalamnya.
 - Nomor heading/gambar/tabel otomatis. Caption gambar di bawah, tabel di atas. Semua elemen di dalam margin.
 - Italic hanya istilah Inggris; kata Indonesia tetap tegak. Jangan memiringkan seluruh judul campuran.
@@ -37,7 +39,7 @@ Baca README.md, docs/FORMATTING.md, dan docs/SINKRONISASI.md. Periksa keadaan Gi
 
 ## Pemeriksaan hasil
 
-Build dengan python3 scripts/build.py. Jika gagal, jangan menyebut PDF lama sebagai hasil baru. Periksa log dan render halaman yang berubah, khususnya tabel, diagram, caption, landscape, dan batas halaman. Periksa referensi `??`, konten hilang, dan nomor daftar. Laporkan berkas berubah, hasil build, dan masalah tersisa.
+Build dengan python3 scripts/build.py (Windows: python). Tanpa Python: latexmk -xelatex -outdir=build laporan.tex, atau xelatex -output-directory=build laporan.tex tiga kali. Jika gagal, jangan menyebut PDF lama sebagai hasil baru. Periksa log dan render halaman yang berubah, khususnya tabel, diagram, caption, landscape, dan batas halaman. Periksa referensi `??`, konten hilang, dan nomor daftar. Laporkan berkas berubah, hasil build, dan masalah tersisa.
 
 ## Git dan publikasi
 

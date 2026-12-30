@@ -1,9 +1,17 @@
 {
   "latex-workshop.latex.tools": [
+    {"name": "latexmk-xelatex", "command": "latexmk", "args": ["-xelatex", "-synctex=1", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error", "-outdir=%OUTDIR%", "%DOC%"]},
+    {"name": "xelatex", "command": "xelatex", "args": ["-synctex=1", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error", "-output-directory=%OUTDIR%", "%DOC%"]},
+    {"name": "tectonic", "command": "tectonic", "args": ["--synctex", "--keep-logs", "--keep-intermediates", "--outdir", "%OUTDIR%", "%DOC%.tex"]},
     {"name": "template-python", "command": "python3", "args": ["%DIR%/scripts/build.py"], "cwd": "%DIR%"}
   ],
-  "latex-workshop.latex.recipes": [{"name": "Skripsi - Tectonic", "tools": ["template-python"]}],
-  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.recipes": [
+    {"name": "1. TeX Live / MacTeX (latexmk)", "tools": ["latexmk-xelatex"]},
+    {"name": "2. MiKTeX (XeLaTeX 3 kali)", "tools": ["xelatex", "xelatex", "xelatex"]},
+    {"name": "3. Tectonic", "tools": ["tectonic"]},
+    {"name": "4. Python, pilih otomatis", "tools": ["template-python"]}
+  ],
+  "latex-workshop.latex.recipe.default": "lastUsed",
   "latex-workshop.latex.autoBuild.run": "onSave",
   "latex-workshop.latex.outDir": "%DIR%/build",
   "latex-workshop.view.pdf.viewer": "tab",

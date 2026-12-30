@@ -2,10 +2,10 @@
 
 ## Persiapan
 
-1. Instal VS Code dan Homebrew melalui situs resminya.
+1. Instal VS Code. Bila [MacTeX](https://www.tug.org/mactex/) sudah terpasang, lanjut ke langkah 5; Homebrew, Python, dan Tectonic tidak wajib. Bila belum, instal Homebrew melalui situs resminya.
 2. Ikuti petunjuk Homebrew untuk mengaktifkan `brew shellenv` di shell Anda. Homebrew memakai `/opt/homebrew` pada Apple Silicon dan `/usr/local` pada Intel.
-3. Jalankan `brew install python tectonic pandoc`.
-4. Pastikan `python3 --version` menunjukkan Python 3.10 atau lebih baru.
+3. Jalankan `brew install tectonic`. Untuk impor draft Word, tambahkan `brew install python pandoc`.
+4. Bila memakai Python, pastikan `python3 --version` menunjukkan Python 3.10 atau lebih baru.
 5. Pastikan Times New Roman Regular/Bold/Italic/Bold Italic aktif di Font Book. Jika font ada melalui instalasi Office atau koleksi font berlisensi, aktifkan untuk pengguna Anda. Jangan mengunduh font dari sumber tanpa izin atau mengunggah file font ke repository.
 
 Font diperiksa oleh LaTeX ketika kompilasi dimulai. `--doctor` memeriksa keberadaan tool, bukan jaminan seluruh font telah tersedia. Jika `fc-list` tersedia, `fc-list : family | grep -i 'Times New Roman'` dapat membantu pemeriksaan.
@@ -14,7 +14,7 @@ Font diperiksa oleh LaTeX ketika kompilasi dimulai. `--doctor` memeriksa keberad
 
 Buka folder repository atau `skripsi.code-workspace`, lalu pasang **James-Yu.latex-workshop**. Gunakan Command Palette (`Cmd+Shift+P`):
 
-1. **LaTeX Workshop: Build LaTeX project**.
+1. **LaTeX Workshop: Build with recipe**, lalu pilih recipe 1 untuk MacTeX atau recipe 3 untuk Tectonic. Pilihan ini diingat.
 2. **LaTeX Workshop: View LaTeX PDF file**.
 3. Pindahkan tab PDF ke grup editor di sebelah kanan.
 
@@ -22,6 +22,7 @@ Simpan sumber `.tex` untuk memperbarui PDF. Preview LaTeX adalah hasil kompilasi
 
 ## Jika build tidak berjalan
 
+- **`latexmk` atau `tectonic` tidak ditemukan dari VS Code:** buka VS Code melalui terminal (`code .`) agar PATH terbaca.
 - **`python3` tidak ditemukan:** buka VS Code dari terminal yang telah memuat PATH Homebrew (`code .`) atau pilih interpreter Python 3 yang benar pada `.vscode/settings.json` bagian tool `command` dan `.vscode/tasks.json`. Jalankan kembali `python3 scripts/build.py --doctor`.
 - **Tectonic/Pandoc tidak ditemukan:** build/importer juga memeriksa `/opt/homebrew/bin` dan `/usr/local/bin`. Anda dapat menetapkan variabel `TECTONIC` atau `PANDOC` ke executable yang benar untuk terminal tersebut.
 - **Times New Roman tidak ditemukan:** periksa/validasi font melalui Font Book, kemudian mulai ulang VS Code. Template sengaja menghentikan build agar font tidak berganti tanpa diketahui.

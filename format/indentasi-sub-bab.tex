@@ -1,19 +1,23 @@
 % Scope menggeser semua isi; parameter merupakan indentasi absolut dari margin.
 \newlength{\ThesisLevelIndent}
 \newlength{\ThesisScopeDelta}
+% Awal paragraf segaris dengan teks judul: sama dengan lebar kotak nomor judul.
+\newlength{\ThesisParIndent}
+\setlength{\ThesisParIndent}{1.27cm}
 \setlength{\ThesisLevelIndent}{0pt}
 \newenvironment{thesisscope}[1]{%
   \par\begingroup
   \setlength{\ThesisScopeDelta}{#1}%
   \addtolength{\ThesisScopeDelta}{-\ThesisLevelIndent}%
   \setlength{\ThesisLevelIndent}{#1}%
+  \ifdim\ThesisLevelIndent>1.5cm \setlength{\ThesisParIndent}{1.6cm}\fi % level x.x.x.x.
   \begin{list}{}{%
     \setlength{\leftmargin}{\ThesisScopeDelta}\setlength{\rightmargin}{0pt}%
     \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
     \setlength{\parsep}{6pt}\setlength{\itemsep}{0pt}%
-    \setlength{\listparindent}{1.27cm}}%
+    \setlength{\listparindent}{\ThesisParIndent}}%
   \item\relax
-  \setlength{\parindent}{1.27cm}\setlength{\parskip}{6pt}%
+  \setlength{\parindent}{\ThesisParIndent}\setlength{\parskip}{6pt}%
   \titlespacing{\subsection}{0pt}{12pt}{6pt}%
   \titlespacing{\subsubsection}{0pt}{12pt}{6pt}%
 }{\par\end{list}\endgroup}

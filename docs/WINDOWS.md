@@ -2,33 +2,32 @@
 
 ## Persiapan
 
-1. Pasang [VS Code](https://code.visualstudio.com/), [Git](https://git-scm.com/), dan [Python](https://www.python.org/downloads/) 3.10 atau lebih baru.
-2. Unduh Tectonic dari [halaman rilis resmi](https://tectonic-typesetting.github.io/latest.html) (arsip untuk Windows), lalu ekstrak `tectonic.exe` ke folder `tools/` di dalam proyek. PATH tidak perlu diubah dan folder ini diabaikan Git.
-3. Pasang Pandoc bila ingin mengimpor draft Word, lalu buka ulang terminal:
+1. Pasang [VS Code](https://code.visualstudio.com/).
+2. Pilih **salah satu** LaTeX. Bila sudah ada, lewati langkah ini.
+   - **[TeX Live](https://www.tug.org/texlive/windows.html):** lengkap, tetapi unduhannya besar. Pakai recipe 1.
+   - **[MiKTeX](https://miktex.org/download):** izinkan pemasangan paket otomatis (*install missing packages on-the-fly*). Pakai recipe 2.
+   - **[Tectonic](https://tectonic-typesetting.github.io/latest.html):** paling ringan. Ekstrak `tectonic.exe` ke folder `tools/` di proyek lalu pakai recipe 4 (memerlukan Python), atau tambahkan ke PATH dan pakai recipe 3.
+3. Pastikan **Times New Roman** (Regular, Bold, Italic, Bold Italic) ada di Settings > Personalization > Fonts.
+4. Hanya untuk impor draft Word: pasang [Python](https://www.python.org/downloads/) 3.10 atau lebih baru, lalu Pandoc:
 
    ```powershell
    winget install --source winget --exact --id JohnMacFarlane.Pandoc
    ```
 
-4. Pastikan **Times New Roman** (Regular, Bold, Italic, Bold Italic) ada di Settings > Personalization > Fonts.
-5. Periksa perangkat dan lakukan build pertama dari terminal di folder proyek. Build pertama membutuhkan internet untuk mengunduh paket TeX.
-
-   ```powershell
-   python scripts/build.py --doctor
-   python scripts/build.py
-   ```
+Tutup dan buka ulang VS Code setelah memasang perangkat. Bila Python tersedia, `python scripts/build.py --doctor` menunjukkan perangkat yang terdeteksi.
 
 ## VS Code
 
-Pasang ekstensi **LaTeX Workshop** yang direkomendasikan. Konfigurasi bawaan memanggil `python3`. Jalankan `python3 --version` di terminal:
+Pasang ekstensi **LaTeX Workshop** yang direkomendasikan. Buka `laporan.tex`, tekan `Ctrl+Shift+P`, pilih **LaTeX Workshop: Build with recipe**, lalu pilih recipe sesuai langkah 2. Pilihan ini diingat. Build pertama dapat lebih lama dan membutuhkan internet pada MiKTeX dan Tectonic.
 
-- Muncul nomor versi: tidak ada yang perlu diubah.
-- Tidak dikenali atau membuka Microsoft Store: ganti `"command": "python3"` menjadi `"command": "python"` di `.vscode/settings.json`. Tugas di `.vscode/tasks.json` sudah memakai `python` di Windows.
+Recipe 4 memanggil `python3`. Bila perintah itu tidak dikenali atau membuka Microsoft Store, ganti `"command": "python3"` menjadi `"command": "python"` di `.vscode/settings.json`.
 
 Tekan `Ctrl+Shift+P`, pilih **LaTeX Workshop: View LaTeX PDF file**, lalu letakkan tab PDF di sebelah editor. PDF diperbarui setelah berkas `.tex` disimpan dan build selesai.
 
 ## Jika build tidak berjalan
 
+- **`latexmk` gagal karena Perl tidak ada (MiKTeX):** pakai recipe 2.
+- **Berkas `.sty` tidak ditemukan:** pasang paketnya lewat MiKTeX Console atau `tlmgr install <paket>`.
 - **Tectonic belum ditemukan:** pastikan letaknya tepat di `tools\tectonic.exe`, bukan di subfolder hasil ekstrak.
 - **Pandoc belum ditemukan:** buka ulang terminal dan VS Code setelah instalasi.
 - **`Fontconfig error: Cannot load default config file`:** pesan ini dapat diabaikan bila build tetap menghasilkan PDF.

@@ -1,37 +1,39 @@
 # Template skripsi LaTeX UPNVJ — impor draft & live preview
 
-Template berbahasa Indonesia untuk mahasiswa UPN “Veteran” Jakarta yang sudah memiliki draft dan ingin melanjutkan penulisannya di LaTeX melalui VS Code dan Codex. Tersedia panduan untuk macOS dan Windows.
+Template berbahasa Indonesia untuk mahasiswa UPN “Veteran” Jakarta yang ingin menulis skripsi di LaTeX melalui VS Code, dari nol atau dari draft yang sudah ada. Tersedia panduan untuk macOS dan Windows.
 
 **Ini template komunitas, bukan template resmi universitas.** Profil format mengikuti naskah kerja yang dikembangkan dengan acuan UPNVJ. Periksa kesesuaiannya dengan pedoman program studi dan arahan pembimbing Anda.
 
-## Mulai di Windows
+## Mulai cepat
 
-Ikuti **[Panduan Windows](docs/WINDOWS.md)**, lalu isi `src/identitas.tex`.
+Yang diperlukan: VS Code, LaTeX, dan font Times New Roman. AI agent (Codex, Claude Code, atau sejenisnya) bersifat opsional, tetapi memudahkan. **Python dan Pandoc hanya diperlukan untuk mengimpor draft Word.**
 
-## Mulai di Mac
+1. Klik **Use this template → Create a new repository**. Pilih **Private** bila naskah atau data penelitian belum boleh dibagikan. Clone repository Anda, atau unduh lewat **Code → Download ZIP** bila tidak memakai Git.
+2. Pasang salah satu LaTeX bila belum ada. Rinciannya di **[Panduan Windows](docs/WINDOWS.md)** dan **[Panduan macOS](docs/MACOS.md)**.
+3. Buka **folder proyek** di VS Code, lalu pasang ekstensi **LaTeX Workshop** yang direkomendasikan.
+4. Buka `laporan.tex`. Tekan `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`), pilih **LaTeX Workshop: Build with recipe**, lalu pilih sesuai LaTeX Anda. Pilihan terakhir dipakai lagi setiap berkas disimpan.
 
-1. Klik **Use this template → Create a new repository**. Pilih **Private** jika akan menyimpan draft/data penelitian yang belum boleh dibagikan. Clone repository Anda, lalu buka foldernya di VS Code.
-2. Pasang [Homebrew](https://brew.sh/) dan jalankan:
+   | LaTeX yang terpasang | Recipe |
+   | --- | --- |
+   | TeX Live atau MacTeX | 1. TeX Live / MacTeX |
+   | MiKTeX | 2. MiKTeX |
+   | Tectonic (di PATH) | 3. Tectonic |
+   | Tectonic di folder `tools/`, atau ragu, dan ada Python | 4. Python, pilih otomatis |
 
-   ```sh
-   brew install python tectonic pandoc
-   ```
+5. Pilih **LaTeX Workshop: View LaTeX PDF file**. Hasilnya berada di `build/laporan.pdf`.
+6. Isi `src/identitas.tex`, lalu mulai menulis di `bab/`.
 
-3. Pastikan **Times New Roman** tersedia di Font Book, termasuk Regular, Bold, Italic, dan Bold Italic. Gunakan sumber font yang berlisensi. Template tidak menyertakan atau mengganti font tersebut otomatis.
-4. Pasang ekstensi **LaTeX Workshop** yang direkomendasikan VS Code. Di terminal folder proyek:
+## Mulai dengan AI agent
 
-   ```sh
-   python3 scripts/build.py --doctor
-   python3 scripts/build.py
-   ```
+Buka folder proyek, lalu kirim prompt ini ke agent:
 
-5. Buka `laporan.tex`. Dari Command Palette, pilih **LaTeX Workshop: View LaTeX PDF file**, lalu letakkan tab PDF di sebelah editor. Setiap penyimpanan `.tex` memicu build; preview diperbarui setelah build berhasil.
+> Baca dan jalankan prompts/00-mulai-dari-nol.md.
 
-Hasil berada di `build/laporan.pdf`. Build pertama membutuhkan internet untuk paket TeX. Petunjuk instalasi, font, PATH, dan pemecahan masalah: **[Panduan macOS](docs/MACOS.md)**.
+Agent akan memeriksa perangkat, menanyakan identitas Anda, membuat PDF pertama, lalu melanjutkan ke draft atau Bab I. Aturan kerjanya ada di `AGENTS.md`; `CLAUDE.md` mengarahkan Claude Code ke berkas yang sama.
 
-## Sudah punya draft? Mulai dari sini
+## Sudah punya draft?
 
-Salin draft ke `inbox/` atau lampirkan draft melalui Codex dan minta disimpan ke folder tersebut. Kemudian kirim prompt berikut:
+Impor memerlukan Python 3.10+ dan [Pandoc](https://pandoc.org/installing.html). Salin draft ke `inbox/` atau lampirkan draft melalui agent dan minta disimpan ke folder tersebut. Kemudian kirim prompt berikut:
 
 > Baca AGENTS.md dan docs/SINKRONISASI.md. Impor draft saya dari inbox/ ke staging menggunakan scripts/sync.py. Petakan seluruh bagian ke template LaTeX, pertahankan isi dan sumber aslinya, serta catat bagian yang belum dapat dipastikan. Buat proposal per bab, tampilkan ringkasan perubahan dan diff sebelum apply. Setelah saya menyetujui, terapkan melalui sync.py, compile, lalu periksa PDF. Jangan mengarang data atau referensi dan jangan mengubah format template.
 
@@ -66,7 +68,7 @@ Langkah manual: **[Sinkronisasi & rollback](docs/SINKRONISASI.md)**. Prompt untu
 ## Format yang disediakan
 
 - A4, margin kiri 4 cm; kanan, atas, dan bawah 3 cm.
-- Times New Roman 12 pt, isi 1,5 spasi, indentasi awal paragraf 1,27 cm, jarak setelah paragraf 6 pt.
+- Times New Roman 12 pt, isi 1,5 spasi, awal paragraf segaris dengan teks judul subbab, jarak setelah paragraf 6 pt.
 - Judul bertingkat `1.1.`, `1.1.1.`, `1.1.1.1.`; isi level subbab mengikuti indentasi 0/1/2 cm.
 - Bab Arab; daftar awal Romawi kecil; nomor halaman di tengah bawah.
 - Gambar dan tabel bernomor per bab; caption menulis istilah Inggris dengan `\emph{...}`.
@@ -88,4 +90,4 @@ Jangan menjalankan proses apply bersamaan dengan edit/save pada berkas yang sama
 python3 -m unittest discover -s tests -v
 ```
 
-GitHub Actions menguji importer dan build pada macOS. Sumber dan script berlisensi MIT. Atribusi template asal **2black0 (2025)** dipertahankan di [NOTICE.md](NOTICE.md) dan [licenses/UPSTREAM-MIT.txt](licenses/UPSTREAM-MIT.txt). Font, merek, dan materi skripsi pengguna memiliki hak/lisensi masing-masing. Data penelitian pribadi dari proyek pembuat tidak termasuk paket ini.
+GitHub Actions menguji importer serta build dengan Tectonic (macOS) dan TeX Live (Windows dan macOS). MiKTeX belum diuji otomatis. Sumber dan script berlisensi MIT. Atribusi template asal **2black0 (2025)** dipertahankan di [NOTICE.md](NOTICE.md) dan [licenses/UPSTREAM-MIT.txt](licenses/UPSTREAM-MIT.txt). Font, merek, dan materi skripsi pengguna memiliki hak/lisensi masing-masing. Data penelitian pribadi dari proyek pembuat tidak termasuk paket ini.

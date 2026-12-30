@@ -126,11 +126,14 @@ def import_draft(source, root=ROOT):
     return out
 
 def make_plan(proposal, root=ROOT):
+    # The project may be opened through a linked folder (/var on macOS), so accept both spellings.
+    spellings = (Path(root).absolute(), root.resolve())
     root = root.resolve()
     raw = Path(proposal).absolute()
-    if not raw.is_relative_to(root):
+    base = next((path for path in spellings if raw.is_relative_to(path)), None)
+    if base is None:
         raise ValueError('Letakkan proposal di staging/ terlebih dahulu.')
-    safe_path(root, raw.relative_to(root).as_posix())
+    safe_path(root, raw.relative_to(base).as_posix())
     proposal = raw.resolve(strict=True)
     staging = (root / 'staging').resolve()
     if not proposal.is_relative_to(staging):

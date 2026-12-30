@@ -1,4 +1,4 @@
-name: macOS template checks
+name: Template checks
 on:
   push:
   pull_request:
@@ -6,27 +6,55 @@ on:
 permissions:
   contents: read
 jobs:
-  macos:
+  tectonic-macos:
     runs-on: macos-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install TeX and document converter
+      - name: Install Tectonic and Pandoc
         run: brew install tectonic pandoc
-      - name: Check environment
-        run: python3 scripts/build.py --doctor
+      - run: python3 scripts/build.py --doctor
+      - name: Compile with Tectonic
+        run: python3 scripts/build.py --engine tectonic
       - name: Test import, conflict protection, and rollback
-        run: python3 -m unittest discover -s tests -v
-      - name: Compile template with Times New Roman
-        run: python3 scripts/build.py
-      - name: Keep PDF and log
         if: always()
-        uses: actions/upload-artifact@v4
+        run: python3 -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: template-pdf-macos
+          name: pdf-tectonic-macos
+          path: |
+            build/laporan.pdf
+            build/laporan.log
+          retention-days: 7
+  texlive:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          packages: scheme-medium collection-latexextra
+      - name: Compile like the VS Code recipe, without Python
+        run: latexmk -xelatex -synctex=1 -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build laporan
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile through build.py with plain XeLaTeX
+        run: python scripts/build.py --engine xelatex
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pdf-texlive-${{ matrix.os }}
           path: |
             build/laporan.pdf
             build/laporan.log
